@@ -43,15 +43,16 @@ footer{padding:50px 20px 70px;font-size:20px;color:#f7e8e4}footer .ring b{color:
 <button onclick="nextDua()">Tap for another dua 🤲</button>
 <footer><div class="ring" style="margin:20px auto;width:140px;height:140px"><b>3rd</b><span>Anniversary</span></div>
 <h2>Usama &amp; Hira</h2><p>Forever begins with you two. ❤️</p></footer>
-<button id="musicBtn" onclick="toggleMusic()">Music Off</button>
+<div id="song" style="position:fixed;left:-9999px;top:0;width:200px;height:113px;overflow:hidden"></div><button id="musicBtn" onclick="toggleMusic()">Music Off</button>
 <div id="light" onclick="this.style.display='none'"><img id="lightImg"></div>
 <script>
 const duas=["May Allah bless Usama and Hira with a lifetime of love and peace. Ameen.","May your home always be filled with laughter, respect and barakah.","May Allah protect your love from every evil eye. Ameen.","May every year together be more beautiful than the last.","May Allah grant you health, happiness and success in both worlds.","May your hearts always find peace in each other. Ameen."];
 let di=0;function nextDua(){di=(di+1)%duas.length;document.getElementById('dua').textContent=duas[di];petals(8)}
 function openImg(s){document.getElementById('lightImg').src=s;document.getElementById('light').style.display='flex'}
 function petals(n){for(let i=0;i<n;i++){let p=document.createElement('div');p.className='petal';p.textContent=['🌸','❤️','✨'][i%3];p.style.left=Math.random()*96+'vw';p.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),6500)}}
-let ctx,playing=false,timer;const notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25,659.25,783.99,880,783.99,659.25,587.33,523.25];let ni=0;
-function note(){if(!playing)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[ni%notes.length];ni++;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.4);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.5);timer=setTimeout(note,620)}
-function toggleMusic(){playing=!playing;document.getElementById('musicBtn').textContent=playing?'Music Off':'Music On';if(playing)note();else clearTimeout(timer)}
-function openSurprise(){let c=document.getElementById('cover');c.style.opacity=0;setTimeout(()=>c.remove(),850);petals(26);ctx=new(window.AudioContext||window.webkitAudioContext)();playing=true;document.getElementById('musicBtn').style.display='block';note()}
+let player,playing=false;
+function onYouTubeIframeAPIReady(){player=new YT.Player('song',{height:'113',width:'200',videoId:'oj0PYv2DIhk',playerVars:{autoplay:0,loop:1,playlist:'oj0PYv2DIhk',controls:0,rel:0},events:{onReady:function(){if(playing)player.playVideo()}}})}
+let tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+function toggleMusic(){playing=!playing;document.getElementById('musicBtn').textContent=playing?'Song Off':'Song On';if(player&&player.playVideo){playing?player.playVideo():player.pauseVideo()}}
+function openSurprise(){let c=document.getElementById('cover');c.style.opacity=0;setTimeout(()=>c.remove(),850);petals(26);playing=true;let b=document.getElementById('musicBtn');b.style.display='block';b.textContent='Song Off';if(player&&player.playVideo)player.playVideo()}
 </script></body></html>

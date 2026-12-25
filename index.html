@@ -51,7 +51,7 @@ let di=0;function nextDua(){di=(di+1)%duas.length;document.getElementById('dua')
 function openImg(s){document.getElementById('lightImg').src=s;document.getElementById('light').style.display='flex'}
 function petals(n){for(let i=0;i<n;i++){let p=document.createElement('div');p.className='petal';p.textContent=['🌸','❤️','✨'][i%3];p.style.left=Math.random()*96+'vw';p.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),6500)}}
 let player,playing=false;
-function onYouTubeIframeAPIReady(){player=new YT.Player('song',{height:'113',width:'200',videoId:'oj0PYv2DIhk',playerVars:{start:12,autoplay:0,loop:1,playlist:'oj0PYv2DIhk',controls:0,rel:0},events:{onReady:function(){if(playing)player.playVideo()}}})}
+function onYouTubeIframeAPIReady(){player=new YT.Player('song',{height:'113',width:'200',videoId:'zlt38OOqwDc',playerVars:{autoplay:0,loop:1,playlist:'zlt38OOqwDc',controls:0,rel:0},events:{onReady:function(){if(playing)player.playVideo()}}})}
 let tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
 function toggleMusic(){playing=!playing;document.getElementById('musicBtn').textContent=playing?'Song Off':'Song On';if(player&&player.playVideo){playing?player.playVideo():player.pauseVideo()}}
 function openSurprise(){let c=document.getElementById('cover');c.style.opacity=0;setTimeout(()=>c.remove(),850);petals(26);playing=true;let b=document.getElementById('musicBtn');b.style.display='block';b.textContent='Song Off';if(player&&player.playVideo)player.playVideo()}
